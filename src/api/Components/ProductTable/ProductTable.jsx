@@ -1,4 +1,4 @@
-import ProductRow from '../ProductRow';
+import ProductRow from '../ProductRow/ProductRow';
 
 export default function ProductTable({ products }) {
   return (

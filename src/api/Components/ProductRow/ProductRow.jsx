@@ -6,10 +6,17 @@ export default function ProductRow({ product }) {
       </td>
 
       <td data-cy="ProductName">{product.name}</td>
-      <td data-cy="ProductCategory">🍺 - Drinks</td>
+      <td data-cy="ProductCategory">
+        {product.category?.icon} - {product.category?.title}
+      </td>
 
-      <td data-cy="ProductUser" className="has-text-link">
-        Max
+      <td
+        data-cy="ProductUser"
+        className={
+          product.user?.sex === 'f' ? 'has-text-danger' : 'has-text-link'
+        }
+      >
+        {product.user?.name}
       </td>
     </tr>
   );
