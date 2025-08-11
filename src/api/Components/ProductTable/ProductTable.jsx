@@ -1,6 +1,19 @@
 import ProductRow from '../ProductRow/ProductRow';
 
-export default function ProductTable({ products }) {
+export default function ProductTable({
+  products,
+  sortColumn,
+  sortOrder,
+  onSort,
+}) {
+  const getSortIcon = column => {
+    if (sortColumn !== column) {
+      return 'fas fa-sort';
+    }
+
+    return sortOrder === 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down';
+  };
+
   return (
     <table
       data-cy="ProductTable"
@@ -11,9 +24,9 @@ export default function ProductTable({ products }) {
           <th>
             <span className="is-flex is-flex-wrap-nowrap">
               ID
-              <a href="#/">
+              <a href="#/" onClick={() => onSort('id')}>
                 <span className="icon">
-                  <i data-cy="SortIcon" className="fas fa-sort" />
+                  <i data-cy="SortIcon" className={getSortIcon('id')} />
                 </span>
               </a>
             </span>
@@ -22,9 +35,9 @@ export default function ProductTable({ products }) {
           <th>
             <span className="is-flex is-flex-wrap-nowrap">
               Product
-              <a href="#/">
+              <a href="#/" onClick={() => onSort('name')}>
                 <span className="icon">
-                  <i data-cy="SortIcon" className="fas fa-sort-down" />
+                  <i data-cy="SortIcon" className={getSortIcon('name')} />
                 </span>
               </a>
             </span>
@@ -33,20 +46,20 @@ export default function ProductTable({ products }) {
           <th>
             <span className="is-flex is-flex-wrap-nowrap">
               Category
-              <a href="#/">
+              <a href="#/" onClick={() => onSort('category')}>
                 <span className="icon">
-                  <i data-cy="SortIcon" className="fas fa-sort-up" />
+                  <i data-cy="SortIcon" className={getSortIcon('category')} />
                 </span>
               </a>
             </span>
           </th>
 
           <th>
-            <span className="is-flex is-flex-wrap-nowrap">
+            <span className="is-flex is-flex-wrap-now-rap">
               User
-              <a href="#/">
+              <a href="#/" onClick={() => onSort('user')}>
                 <span className="icon">
-                  <i data-cy="SortIcon" className="fas fa-sort" />
+                  <i data-cy="SortIcon" className={getSortIcon('user')} />
                 </span>
               </a>
             </span>

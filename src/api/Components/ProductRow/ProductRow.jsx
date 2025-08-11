@@ -7,7 +7,12 @@ export default function ProductRow({ product }) {
 
       <td data-cy="ProductName">{product.name}</td>
       <td data-cy="ProductCategory">
-        {product.category?.icon} - {product.category?.title}
+        {product.category?.icon && (
+          <span className="icon is-small">
+            <i className={`fas fa-${product.category.icon}`} />
+          </span>
+        )}
+        {product.category?.title}
       </td>
 
       <td

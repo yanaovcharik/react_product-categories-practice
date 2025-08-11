@@ -70,14 +70,12 @@ export const App = () => {
 
   if (searchQuery.trim() !== '') {
     visibleProducts = visibleProducts.filter(p =>
-      p.name.toLowerCase().includes(searchQuery.toLowerCase()),
-    );
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()),);
   }
 
   if (selectedCategoryId.length > 0) {
     visibleProducts = visibleProducts.filter(p =>
-      selectedCategoryId.includes(p.category?.id),
-    );
+      selectedCategoryId.includes(p.category?.id),);
   }
 
   if (sortColumn && sortOrder) {
@@ -178,7 +176,9 @@ export const App = () => {
               <a
                 href="#/"
                 data-cy="AllCategories"
-                className="button is-success mr-6 is-outlined"
+                className={cn('button is-success mr-6', {
+                  'is-outlined': selectedCategoryId.length > 0,
+                })}
                 onClick={() => setselectedCategoryId([])}
               >
                 All
@@ -188,7 +188,9 @@ export const App = () => {
                 <a
                   data-cy="Category"
                   key={category.id}
-                  className="button mr-2 my-1 is-info"
+                  className={cn('button mr-2 my-1', {
+                    'is-info': selectedCategoryId.includes(category.id),
+                  })}
                   href="#/"
                   onClick={() => handleCategoryClick(category.id)}
                 >
